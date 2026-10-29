@@ -4,43 +4,53 @@
 
 /* Keep in sync with src/lib/theme/palette.ts (enforced by palette.test.ts) */
 :root {
-  --background: 252 245 243;
-  --foreground: 57 32 24;
-  --card: 255 255 255;
-  --card-foreground: 57 32 24;
-  --muted: 247 232 227;
-  --muted-foreground: 132 102 92;
-  --primary: 255 126 85;
+  --background: 253 246 233;
+  --foreground: 61 22 10;
+  --card: 255 252 245;
+  --card-foreground: 61 22 10;
+  --muted: 246 232 208;
+  --muted-foreground: 128 88 62;
+  --primary: 180 68 28;
   --primary-foreground: 255 255 255;
-  --secondary: 248 224 216;
-  --secondary-foreground: 119 55 34;
-  --destructive: 226 72 72;
+  --secondary: 252 224 176;
+  --secondary-foreground: 110 42 10;
+  --destructive: 190 30 45;
   --destructive-foreground: 255 255 255;
-  --success: 48 168 112;
-  --warning: 236 156 40;
-  --border: 240 220 214;
-  --input: 231 206 198;
-  --ring: 255 126 85;
-  --overlay: 57 32 24;
+  --success: 46 125 70;
+  --warning: 200 130 16;
+  --border: 236 214 180;
+  --input: 220 192 150;
+  --ring: 180 68 28;
+  --overlay: 40 14 6;
+  --saffron: 232 112 22;
+  --marigold: 245 166 30;
+  --kumkum: 172 22 44;
+  --sandal: 244 226 194;
+  --leaf: 58 120 60;
 }
 
 .dark:root {
-  --background: 31 19 15;
-  --foreground: 247 240 237;
-  --card: 46 30 25;
-  --card-foreground: 247 240 237;
-  --muted: 57 40 34;
-  --muted-foreground: 194 171 163;
-  --primary: 255 145 111;
-  --primary-foreground: 49 21 12;
-  --secondary: 73 47 39;
-  --secondary-foreground: 244 206 194;
-  --destructive: 255 110 110;
-  --destructive-foreground: 45 10 10;
-  --success: 88 204 146;
-  --warning: 250 186 80;
-  --border: 68 50 44;
-  --input: 83 62 55;
-  --ring: 255 145 111;
+  --background: 26 13 8;
+  --foreground: 250 236 212;
+  --card: 42 22 13;
+  --card-foreground: 250 236 212;
+  --muted: 56 31 19;
+  --muted-foreground: 200 160 125;
+  --primary: 246 146 48;
+  --primary-foreground: 40 14 6;
+  --secondary: 78 40 20;
+  --secondary-foreground: 252 224 176;
+  --destructive: 255 120 120;
+  --destructive-foreground: 40 10 10;
+  --success: 120 200 130;
+  --warning: 250 190 80;
+  --border: 82 46 28;
+  --input: 100 60 38;
+  --ring: 246 146 48;
   --overlay: 0 0 0;
+  --saffron: 246 140 48;
+  --marigold: 250 186 64;
+  --kumkum: 214 68 56;
+  --sandal: 72 44 28;
+  --leaf: 124 192 112;
 }

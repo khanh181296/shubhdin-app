@@ -17,6 +17,11 @@ const tokens = [
   'input',
   'ring',
   'overlay',
+  'saffron',
+  'marigold',
+  'kumkum',
+  'sandal',
+  'leaf',
 ]
 
 /** @type {import('tailwindcss').Config} */
@@ -35,7 +40,7 @@ module.exports = {
         xl: '26px',
         '2xl': '32px',
       },
-      // Big sizes default to a 1:1 line height, which clips Nunito and Vietnamese accents
+      // Big sizes default to a 1:1 line height, which clips Devanagari matras
       fontSize: {
         '4xl': ['36px', { lineHeight: '46px' }],
         '5xl': ['48px', { lineHeight: '62px' }],
@@ -43,10 +48,12 @@ module.exports = {
         '7xl': ['72px', { lineHeight: '92px' }],
       },
       fontFamily: {
-        nunito: ['Nunito_500Medium'],
-        'nunito-semibold': ['Nunito_600SemiBold'],
-        'nunito-bold': ['Nunito_700Bold'],
-        'nunito-black': ['Nunito_800ExtraBold'],
+        display: ['TiroDevanagariHindi_400Regular'],
+        sans: ['Mukta_400Regular'],
+        'sans-medium': ['Mukta_500Medium'],
+        'sans-semibold': ['Mukta_600SemiBold'],
+        'sans-bold': ['Mukta_700Bold'],
+        'sans-black': ['Mukta_800ExtraBold'],
       },
     },
   },

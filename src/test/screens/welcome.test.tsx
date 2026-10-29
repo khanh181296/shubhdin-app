@@ -11,7 +11,7 @@ describe('WelcomeScreen', () => {
 
   it('greets with the app name and marks the user onboarded', async () => {
     await renderScreen(<WelcomeScreen />)
-    expect(screen.getByText(`Welcome to ${BRAND.name}`)).toBeTruthy()
+    expect(screen.getByText(`Namaste, welcome to ${BRAND.name}`)).toBeTruthy()
     await act(async () => {
       await fireEvent.press(screen.getByTestId('welcome-next'))
     })

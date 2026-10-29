@@ -1,13 +1,13 @@
 {
-  "name": "Wellbits App",
-  "slug": "wellbits-app",
-  "scheme": "wellbits-app",
-  "package": "com.khanhduc.wellbitsapp",
-  "color": "#FF7E55",
-  "emoji": "✨",
-  "reminderTimes": ["09:00", "20:00"],
+  "name": "Shubh Din",
+  "slug": "shubhdin",
+  "scheme": "shubhdin",
+  "package": "com.khanhduc.shubhdin",
+  "color": "#B4441C",
+  "emoji": "🪔",
+  "reminderTimes": ["06:30"],
   "tabEmoji": {
-    "index": "🏠",
+    "index": "🪔",
     "settings": "⚙️"
   }
 }

@@ -1,15 +1,17 @@
 import { router } from 'expo-router'
+import { MapPin } from 'lucide-react-native'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Platform, ScrollView, View } from 'react-native'
+import { Platform, Pressable, ScrollView, View } from 'react-native'
 import Animated, { FadeInRight } from 'react-native-reanimated'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 
 import { BRAND } from '@/brand'
 import { toast } from '@/components/feedback'
 import { Float } from '@/components/motion'
-import { Button, Card, Chip, Switch, Text } from '@/components/ui'
+import { Button, Card, Chip, Icon, Switch, Text } from '@/components/ui'
 import { appReminders, useAppStore } from '@/features/app'
+import { Diya, usePlace } from '@/features/jyotish'
 import { changeLanguage, LANGUAGES, useLanguage } from '@/lib/i18n'
 import { enableReminders } from '@/lib/reminders'
 import { entering } from '@/lib/utils'
@@ -20,6 +22,7 @@ export default function WelcomeScreen() {
   const insets = useSafeAreaInsets()
   const { language } = useLanguage()
   const [reminders, setReminders] = useState(Platform.OS !== 'web')
+  const { city } = usePlace()
 
   const finish = async () => {
     const app = useAppStore.getState()
@@ -38,7 +41,7 @@ export default function WelcomeScreen() {
         <Animated.View entering={entering(FadeInRight)} className="gap-5">
           <View className="items-center gap-2">
             <Float>
-              <Text className="text-7xl">{BRAND.emoji}</Text>
+              <Diya size={96} />
             </Float>
             <Text variant="h1" className="text-center">
               {t('welcome.languageTitle', { app: BRAND.name })}
@@ -57,6 +60,23 @@ export default function WelcomeScreen() {
                 onPress={() => void changeLanguage(item.code)}
               />
             ))}
+          </View>
+          <View className="gap-1.5">
+            <Text variant="h3">{t('welcome.cityTitle')}</Text>
+            <Text variant="caption" tone="muted">
+              {t('welcome.cityHint')}
+            </Text>
+            <Pressable
+              accessibilityRole="button"
+              testID="welcome-city"
+              onPress={() => router.push('/city')}
+              className="mt-1 h-12 flex-row items-center gap-2 rounded-2xl border border-input bg-card px-3 active:opacity-80"
+            >
+              <Icon as={MapPin} size={18} color="primary" />
+              <Text className="flex-1 font-sans-semibold" numberOfLines={1}>
+                {city.name}, {city.state}
+              </Text>
+            </Pressable>
           </View>
           {Platform.OS !== 'web' && (
             <Card>

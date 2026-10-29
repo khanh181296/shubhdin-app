@@ -3,12 +3,14 @@ import '@/lib/theme/interop'
 import '@/lib/i18n'
 
 import {
-  Nunito_500Medium,
-  Nunito_600SemiBold,
-  Nunito_700Bold,
-  Nunito_800ExtraBold,
+  Mukta_400Regular,
+  Mukta_500Medium,
+  Mukta_600SemiBold,
+  Mukta_700Bold,
+  Mukta_800ExtraBold,
   useFonts,
-} from '@expo-google-fonts/nunito'
+} from '@expo-google-fonts/mukta'
+import { TiroDevanagariHindi_400Regular } from '@expo-google-fonts/tiro-devanagari-hindi'
 import { type Href, router, Stack, useNavigationContainerRef, usePathname } from 'expo-router'
 import * as SplashScreen from 'expo-splash-screen'
 import { useEffect } from 'react'
@@ -16,6 +18,7 @@ import { useTranslation } from 'react-i18next'
 
 import { ErrorFallback } from '@/components/error-fallback'
 import { appReminders, useAppStore } from '@/features/app'
+import { useJyotish } from '@/features/jyotish'
 import { usePremium } from '@/features/premium'
 import { initAds, setAdsEnabled } from '@/lib/ads'
 import { analytics } from '@/lib/analytics'
@@ -44,11 +47,15 @@ function RootLayout() {
   const { i18n } = useTranslation()
   const remindersEnabled = useAppStore((state) => state.remindersEnabled)
   const plus = usePremium((state) => state.plus)
+  const cityId = useJyotish((state) => state.cityId)
+  const clock = useJyotish((state) => state.clock)
   const [fontsLoaded, fontError] = useFonts({
-    Nunito_500Medium,
-    Nunito_600SemiBold,
-    Nunito_700Bold,
-    Nunito_800ExtraBold,
+    Mukta_400Regular,
+    Mukta_500Medium,
+    Mukta_600SemiBold,
+    Mukta_700Bold,
+    Mukta_800ExtraBold,
+    TiroDevanagariHindi_400Regular,
   })
   useOtaUpdates()
 
@@ -72,10 +79,10 @@ function RootLayout() {
     setAdsEnabled(!plus)
   }, [plus])
 
-  // Roll the reminders forward on every start; text follows the app language
+  // Roll the reminders forward on every start; text follows the language, city and clock
   useEffect(() => {
     if (remindersEnabled) void scheduleReminders(appReminders())
-  }, [remindersEnabled, i18n.language])
+  }, [remindersEnabled, i18n.language, cityId, clock])
 
   // A tapped reminder or push opens the screen it points to
   useEffect(() => onReminderOpened((url) => router.push(url as Href)), [])
@@ -90,7 +97,11 @@ function RootLayout() {
     <AppProviders>
       <Stack screenOptions={{ headerShown: false }}>
         <Stack.Screen name="(app)" />
-        <Stack.Screen name="body" />
+        <Stack.Screen name="settings" />
+        <Stack.Screen name="city" options={{ presentation: 'modal' }} />
+        <Stack.Screen name="kundli/new" />
+        <Stack.Screen name="kundli/[id]" />
+        <Stack.Screen name="mantra/[id]" />
         <Stack.Screen name="about" />
         <Stack.Screen name="licenses" />
         <Stack.Screen name="feedback" />

@@ -7,12 +7,12 @@ export const textVariants = tv({
   base: 'text-foreground',
   variants: {
     variant: {
-      h1: 'font-nunito-black text-3xl',
-      h2: 'font-nunito-black text-2xl',
-      h3: 'font-nunito-bold text-lg',
-      body: 'font-nunito text-base',
-      label: 'font-nunito-bold text-sm',
-      caption: 'font-nunito-semibold text-xs',
+      h1: 'font-display text-3xl',
+      h2: 'font-display text-2xl',
+      h3: 'font-sans-bold text-lg',
+      body: 'font-sans text-base',
+      label: 'font-sans-semibold text-sm',
+      caption: 'font-sans-medium text-xs',
     },
     tone: {
       default: '',
