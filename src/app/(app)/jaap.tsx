@@ -88,8 +88,8 @@ export default function JaapScreen() {
       void Haptics.impactAsync(
         done ? Haptics.ImpactFeedbackStyle.Heavy : Haptics.ImpactFeedbackStyle.Light,
       )
+    playEffect(done ? 'bell' : 'bead')
     if (done) {
-      playEffect('badge')
       toast.success(t('jaap.complete'))
     }
   }
