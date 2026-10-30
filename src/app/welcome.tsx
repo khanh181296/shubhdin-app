@@ -38,63 +38,65 @@ export default function WelcomeScreen() {
   return (
     <View className="flex-1 bg-background" style={{ paddingTop: insets.top + 12 }}>
       <ScrollView contentContainerClassName="gap-5 px-6 pb-6 pt-4">
-        <Animated.View entering={entering(FadeInRight)} className="gap-5">
-          <View className="items-center gap-2">
-            <Float>
-              <Diya size={96} />
-            </Float>
-            <Text variant="h1" className="text-center">
-              {t('welcome.languageTitle', { app: BRAND.name })}
-            </Text>
-            <Text tone="muted" className="text-center">
-              {t('welcome.languageHint')}
-            </Text>
-          </View>
-          <View className="gap-2">
-            {LANGUAGES.map((item) => (
-              <Chip
-                key={item.code}
-                className="justify-center"
-                label={item.label}
-                selected={item.code === language}
-                onPress={() => void changeLanguage(item.code)}
-              />
-            ))}
-          </View>
-          <View className="gap-1.5">
-            <Text variant="h3">{t('welcome.cityTitle')}</Text>
-            <Text variant="caption" tone="muted">
-              {t('welcome.cityHint')}
-            </Text>
-            <Pressable
-              accessibilityRole="button"
-              testID="welcome-city"
-              onPress={() => router.push('/city')}
-              className="mt-1 h-12 flex-row items-center gap-2 rounded-2xl border border-input bg-card px-3 active:opacity-80"
-            >
-              <Icon as={MapPin} size={18} color="primary" />
-              <Text className="flex-1 font-sans-semibold" numberOfLines={1}>
-                {city.name}, {city.state}
+        <Animated.View entering={entering(FadeInRight)}>
+          <View className="gap-5">
+            <View className="items-center gap-2">
+              <Float>
+                <Diya size={96} />
+              </Float>
+              <Text variant="h1" className="text-center">
+                {t('welcome.languageTitle', { app: BRAND.name })}
               </Text>
-            </Pressable>
-          </View>
-          {Platform.OS !== 'web' && (
-            <Card>
-              <View className="flex-row items-center gap-3 px-4 py-3">
-                <View className="flex-1">
-                  <Text>🔔 {t('settings.reminders')}</Text>
-                  <Text variant="caption" tone="muted">
-                    {t('welcome.remindersHint')}
-                  </Text>
-                </View>
-                <Switch
-                  value={reminders}
-                  onValueChange={setReminders}
-                  accessibilityLabel={t('settings.reminders')}
+              <Text tone="muted" className="text-center">
+                {t('welcome.languageHint')}
+              </Text>
+            </View>
+            <View className="gap-2">
+              {LANGUAGES.map((item) => (
+                <Chip
+                  key={item.code}
+                  className="justify-center"
+                  label={item.label}
+                  selected={item.code === language}
+                  onPress={() => void changeLanguage(item.code)}
                 />
-              </View>
-            </Card>
-          )}
+              ))}
+            </View>
+            <View className="gap-1.5">
+              <Text variant="h3">{t('welcome.cityTitle')}</Text>
+              <Text variant="caption" tone="muted">
+                {t('welcome.cityHint')}
+              </Text>
+              <Pressable
+                accessibilityRole="button"
+                testID="welcome-city"
+                onPress={() => router.push('/city')}
+                className="mt-1 h-12 flex-row items-center gap-2 rounded-2xl border border-input bg-card px-3 active:opacity-80"
+              >
+                <Icon as={MapPin} size={18} color="primary" />
+                <Text className="flex-1 font-sans-semibold" numberOfLines={1}>
+                  {city.name}, {city.state}
+                </Text>
+              </Pressable>
+            </View>
+            {Platform.OS !== 'web' && (
+              <Card>
+                <View className="flex-row items-center gap-3 px-4 py-3">
+                  <View className="flex-1">
+                    <Text>🔔 {t('settings.reminders')}</Text>
+                    <Text variant="caption" tone="muted">
+                      {t('welcome.remindersHint')}
+                    </Text>
+                  </View>
+                  <Switch
+                    value={reminders}
+                    onValueChange={setReminders}
+                    accessibilityLabel={t('settings.reminders')}
+                  />
+                </View>
+              </Card>
+            )}
+          </View>
         </Animated.View>
       </ScrollView>
       <View className="px-6" style={{ paddingBottom: insets.bottom + 12 }}>
